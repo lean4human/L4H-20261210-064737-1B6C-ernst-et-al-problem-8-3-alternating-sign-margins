@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer and let $R,S\\in\\{-1,0,1\\}^{n}$.",
+      "id": "signed-margins",
+      "lean_fragment": "    (∀ j, signedMarginAlternates (fun i => X i j)) ∧\n    (∀ i, signedMarginEntry (∑ j, X i j)) ∧ (∀ j, signedMarginEntry (∑ i, X i j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W_n$ for the class of $n\\times n$ matrices with entries in $\\{-1,0,1\\}$, with nonzero entries alternating in sign in every row and column, and with every row sum and column sum in $\\{-1,0,1\\}$.",
+      "id": "matrix-class",
+      "lean_fragment": "\n/-- The source class, without imposing a particular first or last sign. -/\ndef signedMarginMatrices (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℤ) :=\n  {X | (∀ i j, signedMarginEntry (X i j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices of rows and columns are in their natural order. A line alternates when its nonzero entries in that order have alternating signs. Either sign may occur first or last. An all-zero line is allowed.",
+      "id": "natural-order-alternation",
+      "lean_fragment": "def signedMarginAlternates {n : ℕ} (v : Fin n → ℤ) : Prop :=\n  ∀ a b, a < b → v a ≠ 0 → v b ≠ 0 →\n    (∀ c, a < c → c < b → v c = 0) → v a ≠ v b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&\\biggl(\\exists X\\in W_n,\\quad \\bigl(\\forall i,\\ \\sum_{j=1}^{n}X_{ij}=R_i\\bigr) \\land \\bigl(\\forall j,\\ \\sum_{i=1}^{n}X_{ij}=S_j\\bigr)\\biggr)\\\\\n&\\qquad\\Longleftrightarrow\\quad \\sum_{i=1}^{n}R_i=\\sum_{j=1}^{n}S_j.\n\\end{aligned}\n$$",
+      "id": "simultaneous-realizability-and-totals",
+      "lean_fragment": "\ndef wishpool_target_prop : Prop := ∀ n : ℕ, ∀ R S : Fin n → ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ use the empty matrix and take empty sums to be $0$.",
+      "id": "empty-order",
+      "lean_fragment": "    (∀ j, signedMarginAlternates (fun i => X i j)) ∧\n    (∀ i, signedMarginEntry (∑ j, X i j)) ∧ (∀ j, signedMarginEntry (∑ i, X i j))}\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, ∀ R S : Fin n → ℤ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4533ef6c43175bd6390ed49bc592e4c7805294e9",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes simultaneous realization of the two signed margin vectors by equality of their integer totals.",
+      "credit": "Alena Ernst, Stefano Lia, Cian O’Brien, John Sheekey and Jens Zumbrägel posed the question. The fixed TrureTuring declaration gives the full equivalence.",
+      "motivation": "Problem 8.3 seeks a signed counterpart of the Gale–Ryser existence criterion for prescribed margins in Wₙ.",
+      "statement": "Let $n$ be a nonnegative integer and let $R,S\\in\\{-1,0,1\\}^{n}$. Write $W_n$ for the class of $n\\times n$ matrices with entries in $\\{-1,0,1\\}$, with nonzero entries alternating in sign in every row and column, and with every row sum and column sum in $\\{-1,0,1\\}$. Which pairs $(R,S)$ occur as the row and column sums of a single matrix in $W_n$? Establish the following characterization.\n\n$$\n\\begin{aligned}\n&\\biggl(\\exists X\\in W_n,\\quad \\bigl(\\forall i,\\ \\sum_{j=1}^{n}X_{ij}=R_i\\bigr) \\land \\bigl(\\forall j,\\ \\sum_{i=1}^{n}X_{ij}=S_j\\bigr)\\biggr)\\\\\n&\\qquad\\Longleftrightarrow\\quad \\sum_{i=1}^{n}R_i=\\sum_{j=1}^{n}S_j.\n\\end{aligned}\n$$",
+      "title": "Ernst et al., Problem 8.3 on margins of sign-alternating matrices in Wₙ"
+    },
+    "zh": {
+      "contribution": "目标给出两组指定边际的同时可实现性判据，即行和向量与列和向量的整数总和相等。",
+      "credit": "Alena Ernst、Stefano Lia、Cian O’Brien、John Sheekey 与 Jens Zumbrägel 提出原问题。固定的 TrureTuring 声明给出完整的充要判据。",
+      "motivation": "问题 8.3 寻求 Gale–Ryser 存在性判据在符号交替矩阵类 Wₙ 中的对应结果。",
+      "statement": "设 $n$ 为非负整数，$R,S\\in\\{-1,0,1\\}^{n}$。令 $W_n$ 为满足下列条件的 $n\\times n$ 矩阵类：各元素属于 $\\{-1,0,1\\}$，每行和每列的非零项符号交替，且每行的行和与每列的列和均属于 $\\{-1,0,1\\}$。哪些向量对 $(R,S)$ 能由 $W_n$ 中的同一个矩阵同时实现为行和向量与列和向量？证明下列充要条件。\n\n$$\n\\begin{aligned}\n&\\biggl(\\exists X\\in W_n,\\quad \\bigl(\\forall i,\\ \\sum_{j=1}^{n}X_{ij}=R_i\\bigr) \\land \\bigl(\\forall j,\\ \\sum_{i=1}^{n}X_{ij}=S_j\\bigr)\\biggr)\\\\\n&\\qquad\\Longleftrightarrow\\quad \\sum_{i=1}^{n}R_i=\\sum_{j=1}^{n}S_j.\n\\end{aligned}\n$$",
+      "title": "Ernst 等人的问题 8.3：符号交替矩阵类 Wₙ 的行和与列和"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-064737-1B6C-ernst-et-al-problem-8-3-alternating-sign-margins",
+  "review_scope": {
+    "boundary_cases": "The empty square matrix realizes the two empty vectors at order zero and both totals vanish. Lines with at most one nonzero entry satisfy alternation.",
+    "correspondence": {
+      "conclusion": "The left side requires a single matrix that realizes both vectors. The right side is equality of the total prescribed row sum and total prescribed column sum.",
+      "correspondence": "Indexing 1 through n corresponds in order to Fin n. Signed nonzero entries are opposite exactly when unequal, and both printed margin equations correspond to finite integer sums.",
+      "definitions": "The definition in §4 pages 12–13 and its restatement in §8 agree with signed entries, alternating nonzero entries in each ordered line, and signed line sums.",
+      "hypotheses": "The common order is fixed before the two vectors are quantified. Every prescribed row margin and every prescribed column margin belongs to the signed alphabet.",
+      "reviewer": "site-review-Bw_xcuWVJcFXaHiGv75AtTvDfFB0EYQziX6T5kFFqkA",
+      "scope": "The target covers unrestricted square matrices of the source class and the declared empty case. Prescribed-pattern completion in Corollary 4.6 has its own input and region conditions.",
+      "source_statement": "arXiv:2606.25884v1, §8 Problem 8.3, page 27, asks which signed vectors R and S can be the row and column sums of a matrix in Wₙ."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite ordered indices, matrices and sums. The separately pinned TrureTuring theorem is the cited proof dependency.",
+    "domains": "Orders are natural numbers. Each vector has index type Fin n and integer values. Witnesses use the same index type for rows and columns.",
+    "nonvacuity": "The hypotheses admit all-zero margins at every order. Positive-order instances include one-by-one matrices with the same nonzero row and column margin.",
+    "preparer": "site-publication-4533ef6c43175bd6390ed49bc592e4c7805294e9",
+    "reviewer": "site-review-Bw_xcuWVJcFXaHiGv75AtTvDfFB0EYQziX6T5kFFqkA",
+    "source_sha256": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece",
+    "target_digest": "cea889dedf59b7ea31f020e7644fa0deb3a42f42e3663cfc6df3fc30bb35d2d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alena Ernst",
+      "Stefano Lia",
+      "Cian O’Brien",
+      "John Sheekey",
+      "Jens Zumbrägel"
+    ],
+    "locator": "§8, printed and PDF p. 27, Problem 8.3, under “Existence problems in Wₙ”.",
+    "path": "README.md",
+    "prior_credit": "Ernst, Lia, O’Brien, Sheekey, and Zumbrägel posed the unrestricted margin characterization in Problem 8.3. Their Corollary 4.6 gives a criterion with an additional prescribed sign pattern and region hypotheses. At the cited revision, TrureTuring formalized the complete unrestricted characterization by equality of totals.",
+    "revision": "4533ef6c43175bd6390ed49bc592e4c7805294e9",
+    "sha256": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece"
+  },
+  "source_digest": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece",
+  "sources": {
+    "README.md": {
+      "sha256": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Consecutive nonzero entries in the natural order have different signs. -/\ndef signedMarginAlternates {n : ℕ} (v : Fin n → ℤ) : Prop :=\n  ∀ a b, a < b → v a ≠ 0 → v b ≠ 0 →\n    (∀ c, a < c → c < b → v c = 0) → v a ≠ v b\n\ndef signedMarginEntry (x : ℤ) : Prop := x = -1 ∨ x = 0 ∨ x = 1\n\n/-- The source class, without imposing a particular first or last sign. -/\ndef signedMarginMatrices (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℤ) :=\n  {X | (∀ i j, signedMarginEntry (X i j)) ∧\n    (∀ i, signedMarginAlternates (X i)) ∧\n    (∀ j, signedMarginAlternates (fun i => X i j)) ∧\n    (∀ i, signedMarginEntry (∑ j, X i j)) ∧ (∀ j, signedMarginEntry (∑ i, X i j))}\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, ∀ R S : Fin n → ℤ,\n  (∀ i, signedMarginEntry (R i)) → (∀ j, signedMarginEntry (S j)) →\n  ((∃ X ∈ signedMarginMatrices n, (∀ i, ∑ j, X i j = R i) ∧\n    (∀ j, ∑ i, X i j = S j)) ↔ ∑ i, R i = ∑ j, S j)\n",
+    "state": "preparing",
+    "target_digest": "cea889dedf59b7ea31f020e7644fa0deb3a42f42e3663cfc6df3fc30bb35d2d0"
+  },
+  "target_id": "proposition"
+}

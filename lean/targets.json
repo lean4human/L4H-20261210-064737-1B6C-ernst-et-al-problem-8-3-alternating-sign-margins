@@ -24,6 +24,30 @@
           "value": "原题寻求 Gale–Ryser 判据在带符号矩阵类 $W_n$ 中的对应结果。该判据只需比较两组总和，即可判定能否同时实现指定的行和与列和。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty square matrix realizes the two empty vectors at order zero and both totals vanish. Lines with at most one nonzero entry satisfy alternation.",
+        "correspondence": {
+          "conclusion": "The left side requires a single matrix that realizes both vectors. The right side is equality of the total prescribed row sum and total prescribed column sum.",
+          "correspondence": "Indexing 1 through n corresponds in order to Fin n. Signed nonzero entries are opposite exactly when unequal, and both printed margin equations correspond to finite integer sums.",
+          "definitions": "The definition in §4 pages 12–13 and its restatement in §8 agree with signed entries, alternating nonzero entries in each ordered line, and signed line sums.",
+          "hypotheses": "The common order is fixed before the two vectors are quantified. Every prescribed row margin and every prescribed column margin belongs to the signed alphabet.",
+          "reviewer": "site-review-Bw_xcuWVJcFXaHiGv75AtTvDfFB0EYQziX6T5kFFqkA",
+          "scope": "The target covers unrestricted square matrices of the source class and the declared empty case. Prescribed-pattern completion in Corollary 4.6 has its own input and region conditions.",
+          "source_statement": "arXiv:2606.25884v1, §8 Problem 8.3, page 27, asks which signed vectors R and S can be the row and column sums of a matrix in Wₙ."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite ordered indices, matrices and sums. The separately pinned TrureTuring theorem is the cited proof dependency.",
+        "domains": "Orders are natural numbers. Each vector has index type Fin n and integer values. Witnesses use the same index type for rows and columns.",
+        "evidence": {
+          "audit_sha256": "a1a9bf8bfa639879e022e17b8363c548bff177bba365a65b502a98c906499ea6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a207686f635b90bad2a67c7b0f584ad916fa355e26521d2fcab54d189ee4e9f"
+        },
+        "nonvacuity": "The hypotheses admit all-zero margins at every order. Positive-order instances include one-by-one matrices with the same nonzero row and column margin.",
+        "preparer": "site-publication-4533ef6c43175bd6390ed49bc592e4c7805294e9",
+        "reviewer": "site-review-Bw_xcuWVJcFXaHiGv75AtTvDfFB0EYQziX6T5kFFqkA",
+        "source_sha256": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece",
+        "target_digest": "cea889dedf59b7ea31f020e7644fa0deb3a42f42e3663cfc6df3fc30bb35d2d0"
+      },
       "source": {
         "authors": [
           "Alena Ernst",
@@ -38,7 +62,7 @@
         "revision": "4533ef6c43175bd6390ed49bc592e4c7805294e9",
         "sha256": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cea889dedf59b7ea31f020e7644fa0deb3a42f42e3663cfc6df3fc30bb35d2d0"
     }
   }

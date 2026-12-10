@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder covers the two unique empty vectors at order zero and all signed vectors at order one.",
+      "clause": "signed-margins",
+      "conclusion": "Each allowed pair is classified by the displayed equivalence, with the row vector and column vector retained in their designated roles.",
+      "definitions": "The order-preserving shift between 1 through n and Fin n identifies each printed vector with its corresponding integer-valued function.",
+      "dependencies": "Mathlib supplies natural numbers, integer arithmetic and ordered finite indices. The signed-coordinate predicate is given explicitly in the target.",
+      "hypotheses": "The two implications require signedMarginEntry at every coordinate of R and of S, which gives exactly the allowed values negative one, zero and one.",
+      "nonvacuity": "All-zero vectors satisfy both restrictions at every order. At order one the pair of equal unit margins is a nonzero permitted instance.",
+      "quantifiers": "For every natural order and every pair of integer-valued vectors indexed by Fin n, the target considers the pair under the two coordinate restrictions.",
+      "scope_and_credit": "The signed-vector inputs come from Ernst and coauthors’ Problem 8.3 on page 27. The exact positive-order scope extends to the stated empty convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An all-zero line satisfies alternation and has signed sum zero. The class also contains the empty square matrix at order zero.",
+      "clause": "matrix-class",
+      "conclusion": "A witness of realizability belongs to the complete source class and has both of its prescribed margin vectors.",
+      "definitions": "The matrix is integer-valued on two copies of Fin n. The five conjuncts specify signed entries, row alternation, column alternation, signed row sums and signed column sums.",
+      "dependencies": "The definitions use the ordered finite type, Mathlib matrices and integer sums. The source definition of Xₙ supplies the square signed ambient class.",
+      "hypotheses": "The matrix conditions are carried by the witness membership. Both orders and prescribed margins remain bound by the outer statement.",
+      "nonvacuity": "The zero matrix belongs to the class at every order, and signed diagonal matrices furnish nonzero members at positive orders.",
+      "quantifiers": "Membership concerns one square matrix of order n. Entry constraints range over all i and j, and line constraints range separately over all rows and columns.",
+      "scope_and_credit": "The class is defined across §4 pages 12–13 and restated on page 27. Corollary 4.6 supplies a separate completion criterion with a prescribed sign pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A line with zero or one nonzero entry has no consecutive nonzero pair. A first or last nonzero entry may have either sign.",
+      "clause": "natural-order-alternation",
+      "conclusion": "Every adjacent pair in the ordered list of nonzero entries has opposite signs, for each row and for each column.",
+      "definitions": "Within the signed alphabet, two nonzero values differ exactly when they have opposite signs. This identifies the Lean inequality with alternation.",
+      "dependencies": "The comparison depends on the natural order on Fin n and the signed integer entry predicate of the surrounding matrix class.",
+      "hypotheses": "The ordered indices and the signed alphabet for the line are supplied respectively by Fin n and the entry restriction on Wₙ.",
+      "nonvacuity": "A line with two opposite nonzero entries and zero entries between them satisfies the condition. Two successive equal nonzero entries violate it.",
+      "quantifiers": "The predicate compares any two nonzero entries at strictly increasing indices when all entries strictly between them vanish.",
+      "scope_and_credit": "The source describes alternation of nonzero entries. Its familiar subclass of ordinary alternating sign matrices corresponds to all margins being one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the left side has the empty witness and both right-side totals vanish. At positive orders, position i in the printed formula corresponds to index i−1 in Fin n.",
+      "clause": "simultaneous-realizability-and-totals",
+      "conclusion": "From a realizing matrix, both totals count its entries. Conversely, equality of the two totals suffices for a matrix in Wₙ realizing R and S simultaneously.",
+      "definitions": "The inner finite sums give the complete row and column margins. The outer sums give the two integer totals of the supplied vectors.",
+      "dependencies": "The claim refers to the finite sums and the matrix-class predicate. The separately cited TrureTuring declaration supplies the proof of the entire equivalence.",
+      "hypotheses": "The criterion is conditional on both vectors having signed coordinates. Equality of the totals occurs on the right side of the equivalence.",
+      "nonvacuity": "At order one the pair of unit margins has both a witness and equal totals, whereas row margin one and column margin zero give unequal totals and are impossible.",
+      "quantifiers": "The existential quantifier supplies a single matrix within the fixed order and margins. The internal universal quantifiers verify every row and every column.",
+      "scope_and_credit": "Ernst and coauthors ask for the realizing pairs on page 27. The fixed TrureTuring result supplies the equal-total characterization and both directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extension is stated in the manuscript assumptions. All positive-order indices follow the source conventions after shifting the index origin.",
+      "clause": "empty-order",
+      "conclusion": "The empty witness realizes both unique margins and the total equality is zero equals zero, giving the specified empty-order extension.",
+      "definitions": "The empty square matrix is the function with two empty index types. Finite integer sums over these indices have value zero.",
+      "dependencies": "The empty case follows from the standard empty type Fin 0 and the empty finite sum with integer zero as its identity element.",
+      "hypotheses": "Both vectors satisfy the signed-coordinate conditions vacuously, and every matrix membership condition ranges over empty index sets.",
+      "nonvacuity": "The empty witness satisfies the equivalence directly. The universally quantified proposition also covers nonzero positive-order instances.",
+      "quantifiers": "The universal quantifier over n includes zero. The vector and matrix indices are then both taken from the empty type Fin 0.",
+      "scope_and_credit": "The paper asks about vectors of order n. The frozen manuscript and the fixed TrureTuring claim explicitly carry the natural empty-order convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a207686f635b90bad2a67c7b0f584ad916fa355e26521d2fcab54d189ee4e9f",
+  "repository": "lean4human/L4H-20261210-064737-1B6C-ernst-et-al-problem-8-3-alternating-sign-margins",
+  "reviewer_operation": "site-review-Bw_xcuWVJcFXaHiGv75AtTvDfFB0EYQziX6T5kFFqkA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 27 states one unrestricted question about simultaneous realization of both signed margin vectors. The definition from pages 12–13 and its restatement on page 27 are represented by the entry, ordered line alternation and line-sum conditions. The frozen positive-order equivalence classifies every pair in that question, including the necessary and sufficient directions, and explicitly adds the empty convention. The fixed theorem proves that same equivalence. The prescribed-pattern result in Corollary 4.6 and the Italian-square questions have their own source locations and scopes.",
+  "source_digest": "c386acc16cb4424f6828ceac75c1c6fd56314dca40a5820c9e5a909d6da1eece",
+  "target_id": "proposition"
+}
